@@ -127,7 +127,7 @@ O experimento valida numericamente o Teorema da Divergência, fundamental em:
 ## 👨‍🏫 Autor
 
 Vitor Amadeu Souza  
-Engenharia Elétrica – IME  
+
 
 ---
 
