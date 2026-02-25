@@ -1,14 +1,6 @@
 # 📘 Verificação Numérica do Teorema de Gauss em 3D com Python
 
-Este repositório apresenta uma implementação computacional para a verificação numérica do **Teorema de Gauss (Teorema da Divergência)** em três dimensões, utilizando Python e as bibliotecas científicas NumPy e Matplotlib.
-
-O projeto combina:
-
-- ✔ Fundamentação matemática
-- ✔ Cálculo numérico de integrais
-- ✔ Visualização gráfica 3D
-- ✔ Comparação com solução analítica
-- ✔ Análise de erro numérico
+Este repositório apresenta uma implementação computacional para a verificação numérica do **Teorema de Gauss (Teorema da Divergência)** em três dimensões, utilizando Python com NumPy e Matplotlib.
 
 ---
 
@@ -16,33 +8,25 @@ O projeto combina:
 
 Demonstrar numericamente que:
 
-\[
-\iiint_V (\nabla \cdot \mathbf{F})\, dV
-=
-\iint_S \mathbf{F} \cdot \mathbf{n}\, dS
-\]
+Integral da divergência no volume = Fluxo do campo pela superfície fechada
 
-para um campo vetorial simples definido sobre uma esfera.
+Ou seja:
+
+∭_V (div F) dV = ∬_S F · n dS
 
 ---
 
 ## 🔬 Campo Vetorial Utilizado
 
-\[
-\mathbf{F}(x,y,z) = (x,y,z)
-\]
+F(x, y, z) = (x, y, z)
 
 ### Divergência
 
-\[
-\nabla \cdot \mathbf{F} = 3
-\]
+div F = 3
 
-Como a divergência é constante, o valor analítico esperado para uma esfera de raio \(R\) é:
+Como a divergência é constante, o valor analítico esperado para uma esfera de raio R é:
 
-\[
-4\pi R^3
-\]
+4πR³
 
 ---
 
@@ -53,48 +37,44 @@ O código realiza duas integrações independentes:
 ### 1️⃣ Integral da divergência (Volume)
 
 - Discretização cúbica do domínio tridimensional
-- Aplicação de máscara booleana para pontos internos à esfera
-- Soma discreta do tipo Riemann
+- Aplicação de máscara para pontos internos à esfera
+- Soma do tipo Riemann
 
-\[
-\iiint_V 3 \, dV
-\]
+Equivalente a:
+
+∭_V 3 dV
 
 ---
 
 ### 2️⃣ Fluxo pela superfície
 
-- Parametrização esférica usando coordenadas \(\theta\) e \(\phi\)
-- Cálculo do vetor normal radial
-- Cálculo do elemento de área:
+- Parametrização esférica com ângulos θ e φ
+- Vetor normal radial
+- Elemento de área:
 
-\[
-dS = R^2 \sin\theta \, d\theta \, d\phi
-\]
+dS = R² sin(θ) dθ dφ
 
-- Soma numérica da integral superficial:
+- Soma numérica do fluxo:
 
-\[
-\iint_S \mathbf{F} \cdot \mathbf{n} \, dS
-\]
+∬_S F · n dS
 
 ---
 
-## 📊 Resultados Esperados
+## 📊 Resultados
 
-O programa imprime na CLI:
+O programa imprime:
 
-- Integral volumétrica
-- Fluxo superficial
-- Valor analítico
+- Integral da divergência (volume)
+- Fluxo pela superfície
+- Valor analítico esperado
 - Diferença absoluta
 
 Pequenas diferenças são esperadas devido à discretização numérica.
 
-O erro relativo tende a diminuir conforme aumenta-se:
+O erro diminui com:
 
-- Número de pontos da malha volumétrica
-- Resolução angular da superfície
+- Maior resolução da malha volumétrica
+- Maior resolução angular da superfície
 
 ---
 
@@ -106,71 +86,51 @@ O script também gera:
 - Superfície da esfera
 - Representação visual do fluxo radial
 
-Isso permite observar geometricamente que:
+Isso permite observar que:
 
 - O campo é radial
 - Existe geração volumétrica uniforme
-- O fluxo cresce com o volume interno
+- O fluxo depende apenas do conteúdo interno
 
 ---
 
 ## 📦 Requisitos
 
-- Python 3.x
-- NumPy
-- Matplotlib
+Python 3.x  
+NumPy  
+Matplotlib  
 
 Instalação:
 
-```bash
 pip install numpy matplotlib
-````
 
 ---
 
-## ▶ Como Executar
+## ▶ Execução
 
-```bash
 python gauss_3d.py
-```
 
 ---
 
-## 📚 Fundamentação Teórica
+## 📚 Fundamentação
 
-O experimento valida numericamente o **Teorema da Divergência**, que estabelece que o fluxo total que atravessa uma superfície fechada é igual à soma das fontes internas no volume delimitado.
+O experimento valida numericamente o Teorema da Divergência, fundamental em:
 
-Esse resultado é fundamental em:
-
-* Eletromagnetismo (Lei de Gauss)
-* Mecânica dos fluidos
-* Transferência de calor
-* Equações diferenciais parciais
-* Métodos numéricos
-
----
-
-## 🎓 Contribuição Didática
-
-O projeto pode ser utilizado como:
-
-* Ferramenta pedagógica em Cálculo Vetorial
-* Experimento computacional em Física Matemática
-* Introdução à integração numérica 3D
-* Base para estudos de convergência numérica
+- Lei de Gauss (Eletromagnetismo)
+- Mecânica dos fluidos
+- Transferência de calor
+- Equações diferenciais parciais
+- Métodos numéricos
 
 ---
 
 ## 👨‍🏫 Autor
 
-Vitor Amadeu Souza
+Vitor Amadeu Souza  
+Engenharia Elétrica – IME  
 
 ---
 
 ## 📄 Licença
 
-Este projeto é destinado a fins educacionais e científicos.
-
-
-Qual estilo o senhor prefere para o repositório?
-```
+Projeto para fins educacionais e científicos.
